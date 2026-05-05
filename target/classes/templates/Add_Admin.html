@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Add Admin</title>
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+	<link rel="stylesheet" href="" th:href="@{/css/Add_Admin.css}" />
+</head>
+
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+	<div class="form-page">
+	<a href="/admin/services" class="back-link">Back to Services</a>
+	<div class="addAdmin">
+		<h3>Add New Admin / Partner</h3>
+		<form action="" th:action="@{/addingAdmin}" method="post">
+			<label>Admin Name:</label>
+			<input type="text" name="adminName" placeholder="Enter name..." class="adminName" minlength="2" required>
+			<br />
+
+			<label>Admin Email:</label>
+			<input type="email" name="adminEmail" placeholder="Enter email..." class="adminEmail" required><br />
+
+
+			<label>Admin Number:</label>
+			<input type="tel" name="adminNumber" placeholder="Enter 10 digit mobile number..." class="adminNumber"
+				pattern="[0-9]{10}" required /><br />
+
+
+			<input type="hidden" name="adminPassword" value="1234" />
+			<button type="submit">Add Admin</button>
+		</form>
+		<p class="helper">Default password for newly added admins is <strong>1234</strong>.</p>
+	</div>
+	</div>
+</body>
+
+</html>

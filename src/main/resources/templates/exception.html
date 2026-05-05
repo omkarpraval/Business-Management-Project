@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Error</title>
+	<style>
+		body {
+			margin: 0;
+			background: linear-gradient(150deg, #0f172a, #111827);
+			font-family: "Inter", "Segoe UI", Arial, sans-serif;
+			color: #e2e8f0;
+		}
+
+		.mainContainer {
+			margin-top: 80px;
+		}
+
+		.container {
+			width: min(580px, 92vw);
+			background: rgba(15, 23, 42, 0.78);
+			border: 1px solid rgba(148, 163, 184, 0.3);
+			border-radius: 14px;
+			padding: 18px;
+		}
+
+		h1 {
+			color: #fda4af;
+		}
+
+		.error-hint {
+			color: #fda4af;
+		}
+
+		a {
+			position: relative;
+			top: 30px;
+			background-color: #22c55e;
+			padding: 7px 10px;
+			color: #052e16;
+			text-decoration: none;
+			border-radius: 8px;
+			font-weight: 700;
+		}
+
+		img {
+			height: 200px;
+			border-radius: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<center>
+		<div class="mainContainer">
+			<div class="image">
+				<img src="/Images/repairImage.jpg" alt="ErrorLogo" />
+			</div>
+			<div class="container">
+				<h1>Ooops...Sorry..!!!</h1>
+				<h3>Something went Wrong....!</h3>
+				<small>Exception has Occured....!!!</small><br>
+				<small class="error-hint">1. You may be trying to submit null/invalid data. <br /> OR <br />2. Email is already registered.</small>
+				<br />
+				<a href="/admin/services">Back</a>
+				<a href="http://www.google.com" target="_blank">Help</a>
+			</div>
+		</div>
+	</center>
+</body>
+
+</html>

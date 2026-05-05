@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Pavan Tea | Home</title>
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+	<link rel="stylesheet" href="" th:href="@{/css/Home.css}" />
+</head>
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+
+	<main class="home-page">
+		<section class="hero">
+			<div class="text">
+				<h1>Welcome to Pavan Tea</h1>
+				<p>Where quality meets innovation. Explore our handcrafted collection of premium tea blends.</p>
+				<div class="hero-actions">
+					<a href="/products">Browse Products</a>
+					<a href="/login" class="outline">Login</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="highlights">
+			<article>
+				<h3>Freshly Packed</h3>
+				<p>Quality leaves sourced and packed with care.</p>
+			</article>
+			<article>
+				<h3>Trusted by Customers</h3>
+				<p>Simple ordering and reliable delivery workflow.</p>
+			</article>
+			<article>
+				<h3>Made for Everyday Tea Lovers</h3>
+				<p>Balanced flavors for every mood and season.</p>
+			</article>
+		</section>
+	</main>
+</body>
+</html>

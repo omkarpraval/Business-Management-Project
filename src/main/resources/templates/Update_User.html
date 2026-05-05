@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8" />
+	<title>Pavan Tea | Update User</title>
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+		<link rel="stylesheet" href="" th:href="@{/css/Update_User.css}" />
+</head>
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+	<div class="form-page">
+	<a href="/admin/services" class="back-link">Back to Services</a>
+	<div class="updateUser">
+		<h3>Update Existing User / Customer</h3>
+		<form  action=""  th:action="@{'/updatingUser/'+${user.u_id}}"    th:object="${user}">
+			<label>User ID:</label>
+			<input  type="hidden" name="uid" th:value="${user.u_id}" th:text="${user.u_id}"/><br />
+			<label>User Name:</label>
+			<input type="text" name="uname" th:value="${user.uname}" required />
+			<label>User Email:</label>
+			<input type="email" name="uemail" th:value="${user.uemail}" required />
+			<label>User Number:</label>
+			<input type="tel" name="unumber" th:value="${user.unumber}" pattern="[0-9]{10}" required />
+			
+		<button type="submit">Update User</button>
+		</form>
+	</div>
+	</div>
+</body>
+</html>

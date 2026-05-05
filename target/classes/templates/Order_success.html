@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmnls:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Order Success</title>
+</head>
+<style>
+	body {
+		margin: 0;
+		background: linear-gradient(150deg, #f8fafc, #e2e8f0);
+		font-family: "Inter", "Segoe UI", Arial, sans-serif;
+		color: #0f172a;
+	}
+
+	.text {
+		max-width: 740px;
+		margin: 120px auto;
+		text-align: center;
+		background: #ffffff;
+		border-radius: 16px;
+		padding: 34px 20px;
+		border: 1px solid #cbd5e1;
+		box-shadow: 0 15px 34px rgba(15, 23, 42, 0.08);
+	}
+
+	span,
+	h4 {
+		color: #16a34a;
+	}
+
+	a {
+		display: inline-block;
+		margin: 16px;
+		border: 1px solid #16a34a;
+		text-decoration: none;
+		background-color: #22c55e;
+		color: #052e16;
+		font-weight: 700;
+		padding: 8px 14px;
+		border-radius: 10px;
+	}
+
+</style>
+
+<body>
+		<a href="/product/back" >Back</a>
+	<div class="text">
+		<h4>Ordered SuccessFully... !!!</h4>
+		<h3>Your purchased amount is : <span th:text="'₹ '+${amount}+'/-'"></span></h3>
+	</div>
+
+</body>
+
+</html>

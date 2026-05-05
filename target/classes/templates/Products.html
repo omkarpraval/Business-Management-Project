@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Pavan Tea | Products</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+	<link rel="stylesheet" href="" th:href="@{/css/Products.css}" />
+	
+</head>
+
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+	<main class="products-wrapper">
+		<h1>Our Products</h1>
+		<p class="subtitle">Premium tea options crafted for every mood.</p>
+
+		<p class="empty-state" th:if="${#lists.isEmpty(products)}">
+			No products available right now. Please check again soon.
+		</p>
+
+		<section class="products-grid">
+		<article class="p1" th:each="s: ${products}">
+			<img src="/Images/final3.jpg" alt="teaImage" />
+			<h4>Product Name : <span th:text="${s.pname}"></span></h4>
+			<h4>Product Price : <span th:text="'₹ '+${s.pprice}"></span></h4>
+			
+			<a href="/login" class="buy-link">Buy Now</a><br />
+		</article>
+	</section>
+	</main>
+	<script>
+		document.querySelectorAll(".buy-link").forEach(function (button) {
+			button.addEventListener("click", function () {
+				alert("Please login as a user to buy products.");
+			});
+		});
+	</script>
+</body>
+
+</html>

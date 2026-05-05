@@ -1,0 +1,107 @@
+@charset "ISO-8859-1";
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: linear-gradient(145deg, #0f172a, #111827, #1e293b);
+	font-family: "Inter", "Segoe UI", Arial, sans-serif;
+	color: #e2e8f0;
+}
+
+.home-page {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 24px 20px 30px;
+}
+
+.hero {
+	background: linear-gradient(130deg, rgba(15, 23, 42, 0.82), rgba(30, 41, 59, 0.72)),
+		url("/Images/backgroundTea.jpg");
+	background-size: cover;
+	background-position: center;
+	border-radius: 18px;
+	border: 1px solid rgba(148, 163, 184, 0.3);
+	padding: 58px 44px;
+	min-height: 420px;
+	display: flex;
+	align-items: center;
+}
+
+.text h1 {
+	margin: 0;
+	font-size: 44px;
+}
+
+.text p {
+	max-width: 620px;
+	margin-top: 14px;
+	font-size: 18px;
+	color: #cbd5e1;
+}
+
+.hero-actions {
+	margin-top: 22px;
+	display: flex;
+	gap: 12px;
+}
+
+.hero-actions a {
+	text-decoration: none;
+	padding: 11px 18px;
+	border-radius: 10px;
+	font-weight: 700;
+	background: #22c55e;
+	color: #052e16;
+}
+
+.hero-actions a.outline {
+	background: transparent;
+	border: 1px solid rgba(148, 163, 184, 0.6);
+	color: #e2e8f0;
+}
+
+.highlights {
+	margin-top: 22px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 14px;
+}
+
+.highlights article {
+	background: rgba(15, 23, 42, 0.72);
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	border-radius: 14px;
+	padding: 18px;
+}
+
+.highlights h3 {
+	margin: 0;
+	color: #22c55e;
+}
+
+.highlights p {
+	margin: 10px 0 0;
+	color: #cbd5e1;
+}
+
+@media (max-width: 760px) {
+	.hero {
+		padding: 34px 20px;
+		min-height: 300px;
+	}
+
+	.text h1 {
+		font-size: 32px;
+	}
+
+	.text p {
+		font-size: 16px;
+	}
+
+	.hero-actions {
+		flex-wrap: wrap;
+	}
+}

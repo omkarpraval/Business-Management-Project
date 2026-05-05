@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Pavan Tea | Admin Dashboard</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<link rel="stylesheet" href="" th:href="@{/css/Admin_Page.css}" />
+
+</head>
+
+<body>
+	<a class="back" href="/login">Back</a>
+	<main class="admin-layout">
+		<section class="tables">
+			<div class="admins">
+				<h2>Admins</h2>
+				<table>
+					<tr>
+						<th>Admin ID</th>
+						<th>Admin Name</th>
+						<th>Admin Email</th>
+						<th>Admin Number</th>
+						<th>Actions</th>
+					</tr>
+					<tr th:each="admin :${admins}">
+						<td th:text="${admin.adminId}"></td>
+						<td th:text="${admin.adminName}"></td>
+						<td th:text="${admin.adminEmail}"></td>
+						<td th:text="${admin.adminNumber}"></td>
+						<td><a class="action-link edit" href="" th:href="@{'/updateAdmin/'+${admin.adminId}}"><i
+									class="fa-solid fa-pen"></i></a><span>&nbsp;</span>
+							<a class="action-link delete" href="" th:href="@{'/deleteAdmin/'+${admin.adminId}}"><i
+									class="fa-solid fa-trash"></i></a>
+						</td>
+					</tr>
+				</table>
+				<a href="" class="btns" th:href="@{/addAdmin}">Add Admin</a>
+			</div>
+
+			<div class="users" th:object="${userObject}">
+				<h2>Users</h2>
+				<table>
+					<tr>
+						<th>User ID</th>
+						<th>User Name</th>
+						<th>User Email</th>
+						<th>User Number</th>
+						<th>Actions</th>
+					</tr>
+					<tr th:each="user :${users}">
+						<td th:text="${user.u_id}"></td>
+						<td th:text="${user.uname}"></td>
+						<td th:text="${user.uemail}"></td>
+						<td th:text="${user.unumber}"></td>
+						<td><a class="action-link edit" href="" th:href="@{'/updateUser/'+${user.u_id}}"><i
+									class="fa-solid fa-pen"></i></a><span>&nbsp;</span>
+							<a class="action-link delete" href="" th:href="@{'/deleteUser/'+${user.u_id}}"> <i
+									class="fa-solid fa-trash"></i></a>
+						</td>
+					</tr>
+				</table>
+				<a href="" class="btns" th:href="@{'/addUser'}">Add User</a>
+			</div>
+
+
+			<div class="products">
+				<h2>Products</h2>
+				<table>
+					<tr>
+						<th>Product ID</th>
+						<th>Product Name</th>
+						<th>Product Price</th>
+						<th>Actions</th>
+					</tr>
+					<tr th:each="product :${products}">
+						<td th:text="${product.pid}"></td>
+						<td th:text="${product.pname}"></td>
+						<td th:text="${product.pprice}"></td>
+						<td><a class="action-link edit" href="" th:href="@{'/updateProduct/'+${product.pid}}"><i
+									class="fa-solid fa-pen"></i></a><span>&nbsp;</span>
+							<a class="action-link delete" href="" th:href="@{'/deleteProduct/'+${product.pid}}"><i
+									class="fa-solid fa-trash"></i></a>
+						</td>
+					</tr>
+				</table>
+				<a href="" class="btns" th:href="@{'/addProduct'}">Add Product</a>
+			</div>
+			
+			<div class="details">
+				<h2>Orders</h2>
+			<table >
+				<tr>
+					<th>User Name</th>
+					<th>User Email</th>
+					<th>Product Name</th>
+					<th>Product Price</th>
+					<th>Product Quantity</th>
+					<th>Total Amount</th>
+					<th>Date</th>
+				</tr>
+				<tr th:each="order :${orders}">
+					<td th:text="${order.user.uname}"></td>
+					<td th:text="${order.user.uemail}"></td>
+					<td th:text="${order.oName}"></td>
+					<td th:text="${order.oPrice}"></td>
+					<td th:text="${order.oQuantity}"></td>
+					<td th:text="${order.totalAmmout}"></td>
+					<td th:text="${order.orderDate}"></td>
+
+				</tr>
+			</table>
+		</div>
+		</section>
+	</main>
+	
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.com">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Buy Product</title>
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+	<link rel="stylesheet" href="" th:href="@{/css/BuyProduct.css}" />
+</head>
+
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+	<main class="buy-page">
+	<div class="welcome">
+			<h2>Welcome Back <span th:text="${name}"></span></h2>
+	</div>
+	
+	<a href="/login" class="back-link">Back</a>
+
+		<form action="" th:action="@{/product/search}" method="post" class="searchInput">
+			<h1>Product Search</h1>
+			<input type="text" name="productName" required placeholder="Please enter the Product Name....">
+			<button type="submit">Search</button><br />
+			<small class="message" th:text="${message}"> </small>
+		</form>
+		
+		<div th:if="${product!=null}" class="details">
+			<form action="" th:action="@{/product/order}" th:object="${product}" method="post">
+				<h3>Order Details</h3>
+				<label>Product Name:</label>
+				<input type="text" value="" name="oName" th:value="${product.pname}" readonly /><br />
+				<label>Product Price:</label>
+				<input type="text" value="" name="oPrice" th:value="${product.pprice}" readonly /><br />
+				<label>Quantity:</label>
+				<input type="number" placeholder="Minimum: 1KG" min="1" name="oQuantity" required /><br />
+
+				<button type="submit">Order Now</button>
+			</form>
+		</div>
+		
+		<div th:if="${orders!=null}" class="details">
+			<h2>Your Orders</h2>
+			<table >
+				<tr>
+	
+					<th>Product Name</th>
+					<th>Product Price</th>
+					<th>Product Quantity</th>
+					<th>Total Amount</th>
+					<th>Date</th>
+				</tr>
+				<tr th:each="order :${orders}">
+					<td th:text="${order.oName}"></td>
+					<td th:text="${order.oPrice}"></td>
+					<td th:text="${order.oQuantity}"></td>
+					<td th:text="${order.totalAmmout}"></td>
+					<td th:text="${order.orderDate}"></td>
+
+				</tr>
+			</table>
+		</div>
+	</main>
+</body>
+
+</html>

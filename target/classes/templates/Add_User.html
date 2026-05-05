@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.com">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Add User</title>
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+	<link rel="stylesheet" href="" th:href="@{/css/Add_User.css}" />
+</head>
+
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+	<div class="add-user-page">
+		<a href="/admin/services" class="back-link">Back to Services</a>
+	<div class="addUser">
+		<h3>Add New User / Customer</h3>
+		<form action="" th:action="@{/addingUser}" method="post">
+			<label for="name">User Name:</label>
+			<input type="text" name="uname" required />
+			<label for="email">User Email:</label>
+			<input type="email" name="uemail" required />
+			<label for="telephone">User Number:</label>
+			<input type="tel" name="unumber" pattern="[0-9]{10}" required />
+			<input type="hidden" name="upassword" value="2330" />
+			<button type="submit">Add User</button>
+		</form>
+		<p class="helper">Default password for newly added users is <strong>2330</strong>.</p>
+	</div>
+	</div>
+</body>
+
+</html>

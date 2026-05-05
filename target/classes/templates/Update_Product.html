@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Update Product</title>
+	<link rel="stylesheet" href="" th:href="@{/css/Navigation.css}" />
+	<link rel="stylesheet" href="" th:href="@{/css/Update_Product.css}" />
+</head>
+
+<body>
+	<nav th:replace="~{Navigation::navbar()}"></nav>
+	<div class="form-page">
+	<a href="/admin/services" class="back-link">Back to Services</a>
+	<div class="updateProduct">
+		<h3>Update Existing Product</h3>
+		<form action="" th:action="@{'/updatingProduct/'+${product.pid}}" th:object="${product}">
+			<label>Product ID:</label>
+			<input type="hidden" th:text="${product.pid}" th:value="${product.pid}" /><br />
+			<label>Product Name:</label>
+			<input type="text" name="pname" th:value="${product.pname}" required /> <br />
+			<label>Product Price:</label>
+			<input type="text" name="pprice" th:value="${product.pprice}" required /><br />
+			<label>Product Description:</label>
+			<textarea name="pdescription" id="" cols="10" rows="1" th:text="${product.pdescription}"></textarea><br />
+			<button type="submit">Update Product</button>
+
+		</form>
+	</div>
+	</div>
+</body>
+
+</html>

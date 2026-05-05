@@ -1,0 +1,93 @@
+@charset "ISO-8859-1";
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+	font-family: "Inter", "Segoe UI", Arial, sans-serif;
+	color: #0f172a;
+}
+
+.products-wrapper {
+	max-width: 1200px;
+	margin: 28px auto;
+	padding: 0 22px 24px;
+}
+
+h1 {
+	margin: 0;
+	font-size: 34px;
+}
+
+.subtitle {
+	margin: 10px 0 26px;
+	color: #475569;
+}
+
+.products-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 20px;
+}
+
+.p1 {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 14px;
+	padding: 14px;
+	box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.p1 img {
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.p1 h4 {
+	margin: 12px 0 0;
+	font-size: 16px;
+}
+
+.p1 span {
+	color: #16a34a;
+	font-weight: 700;
+}
+
+.buy-link {
+	display: inline-block;
+	margin-top: 14px;
+	background: #22c55e;
+	color: #052e16;
+	padding: 8px 14px;
+	border-radius: 10px;
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.buy-link:hover {
+	background: #16a34a;
+	color: #f8fafc;
+}
+
+.empty-state {
+	padding: 12px 14px;
+	border: 1px dashed #94a3b8;
+	background: #f8fafc;
+	border-radius: 10px;
+	color: #334155;
+}
+
+@media (max-width: 640px) {
+	.products-wrapper {
+		padding: 0 14px 16px;
+	}
+
+	h1 {
+		font-size: 28px;
+	}
+}
