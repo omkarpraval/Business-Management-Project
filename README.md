@@ -1,117 +1,137 @@
-# Business Management Web Application : <br>
+# Business Management Project
 
-![home (2)](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/e8db8f17-72d6-42a0-b264-def0bf883bbf)
+A full-stack business management web application built with Spring Boot and Thymeleaf to streamline admin, user, product, and order operations for small-to-medium business workflows.
 
+## Table of Contents
 
+- [Introduction](#introduction)
+- [Problem Statement](#problem-statement)
+- [Objectives](#objectives)
+- [Core Features](#core-features)
+- [Tech Stack](#tech-stack)
+- [System Workflow](#system-workflow)
+- [Project Structure](#project-structure)
+- [Setup and Installation](#setup-and-installation)
+- [Configuration](#configuration)
+- [How to Run](#how-to-run)
+- [Application Outputs](#application-outputs)
+- [Known Limitations](#known-limitations)
+- [Future Enhancements](#future-enhancements)
+- [Conclusion](#conclusion)
 
-## Project Desc : Business Management Web Application 
-  => The Business Management Web Application is a comprehensive tool designed to help businesses manage various aspects of their operations. 
-          It provides a user-friendly interface for tasks like managing customer data, inventory, orders, and more.
+## Introduction
 
+The **Business Management Project** is a web-based application designed to centralize daily business operations in one place.  
+It provides modules for:
 
+- Admin management
+- User/customer management
+- Product catalog management
+- Product ordering and order tracking
 
-## Features  :
+The application uses a layered Spring Boot architecture with a MySQL database and server-rendered views using Thymeleaf.
 
-- **Customer Management**: Easily add, update, and delete customer information.
-- **Inventory Management**: Keep track of your inventory items, including stock levels and pricing.
-- **Order Management**: Manage customer orders such as order creation .
-- **User Authentication**: Secure login and authentication for admin and staff members.
-- **Role-Based Access Control**: Define roles and permissions for different user types.
-- **Thymeleaf Templates**: Utilizes Thymeleaf for dynamic HTML templates.
-- **Database Integration**: Integrated with MySQL for data storage.
+## Problem Statement
 
+Many small businesses rely on disconnected tools (manual records/spreadsheets), which causes:
 
+- Inconsistent data entry
+- Slow order processing
+- Difficulty managing users/products centrally
+- Poor visibility into day-to-day operations
 
+This project solves that by providing a single, database-driven management platform.
 
-## Technologies Used :
+## Objectives
 
-- Spring Boot: Backend framework for building Java-based web applications.
-- Thymeleaf: Server-side Java template engine for dynamic HTML generation.
-- MySQL: Relational database management system for data storage.
-- IDE/Tool : Spring Tool Suite 4 (Eclipse)
+- Build a centralized business management portal
+- Support admin and user login workflows
+- Enable CRUD operations for admins, users, and products
+- Allow users to search and order products
+- Persist all business data in a relational database
+- Provide simple and usable web interfaces for operations
 
+## Core Features
 
+- **Authentication**
+  - Admin login validation
+  - User login validation
 
+- **Admin Dashboard**
+  - View and manage:
+    - Admins
+    - Users
+    - Products
+    - Orders
 
-## Installation :
+- **Product Management**
+  - Add, update, delete products
+  - Public products listing page
 
-1. Clone the repository : $ git clone https://github.com/SuhasKamate/Business_Management_Project.git <br>
+- **User Management**
+  - Add, update, delete users
 
-2. Import the project inside STS/Eclipse : <br>
-     - Open STS/Eclipse > file > import > maven > existing project > browse > finish . <br>
-     
-3. Make sure you are in the Business_Management_Project directory. <br>
+- **Order Flow**
+  - Product search by name
+  - Order placement with quantity
+  - Total amount calculation
+  - Order history display per user
+  - Order success confirmation page
 
-![packageExplorer](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/3ea1eb7f-8e49-4b76-96e4-798b6b8e8715)
+- **Error Handling**
+  - Generic exception page for invalid/failed operations
 
+## Tech Stack
 
-4.Configure the database connection is application.properties (check the Database section for more information). <br>
+### Languages
 
-5.Run the project (by running main method is BusinessProjectApplication.java) OR right clink on the project > Run As > Spring Boot App. <br>
+- **Java** (JDK 17+ compatible; currently tested on JDK 22)
+- **HTML5**
+- **CSS3**
+- **JavaScript** (minimal usage on UI pages)
 
-6.Open http://localhost:2330/home in any browser. <br>
+### Frameworks and Libraries
 
-7.Now your tables will be created in the databse. <br>
-   - You have to add one admin data manually to login as admin, So add one admin data. <br>
-    
+- **Spring Boot**
+- **Spring MVC**
+- **Spring Data JPA (Hibernate)**
+- **Thymeleaf**
+- **Bean Validation (`spring-boot-starter-validation`)**
+- **Spring Boot DevTools**
+- **Font Awesome** (icons)
 
+### Database
 
+- **MySQL**
 
-## Database :
+### Build and Tooling
 
-MySQL can be used as the database for this project. 
-The database connection can be configured in the application.properties file, with the appropriate values for the following properties: <br>
+- **Maven**
+- **Maven Wrapper (`mvnw`, `mvnw.cmd`)**
+- **Embedded Tomcat** (provided by Spring Boot)
 
-spring.datasource.name=[Your Database Name] <br>
-spring.datasource.url=jdbc:mysql://localhost:3306/[Your Database Name] <br>
-spring.datasource.password=[Your password] <br>
-spring.datasource.username=[Your username] <br>
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver <br>
-spring.jpa.hibernate.ddl-auto=update <br>
-server.port=2330[Optional] <br>
+## System Workflow
 
+1. User opens the application (`/home`).
+2. User can browse products (`/products`) without logging in.
+3. Admin logs in and manages users/admins/products from dashboard (`/admin/services`).
+4. User logs in and searches product by name.
+5. User places an order with quantity.
+6. System calculates total amount and stores order in database.
+7. User/admin can view resulting records in respective pages.
 
+## Project Structure
 
+```text
+src/main/java/com/business/
+├── controllers/        # Request handling (Home, Admin, Product, User, Order)
+├── entities/           # JPA entities (Admin, User, Product, Orders)
+├── repositories/       # Spring Data repository interfaces
+├── services/           # Business/service layer
+├── loginCredentials/   # Login DTO-like classes
+└── BusinessProjectApplication.java
 
-## WorkFlow :
-
-![workflow](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/aea72470-49c8-41a4-8974-48737638ae19)
-
-
-
-
-
-## Preview :
-
-
-#### Products 
-
-![products (2)](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/0496f63a-f30c-4108-91a7-966bd37b2b54)
-
-
-#### Location 
-
-![locateus](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/30e40d74-d2f0-48cb-91b3-ea515f12c498)
-
-
-
-#### Login Page
-
-![logins](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/9c1efb48-5b23-4a43-8c96-81d55a7b1180)
-
-
-
-
-#### AdminPanel
-
-![adminpanel](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/b89aa5ee-3f7f-4145-b063-048729e7fbe9)
-
-
-#### UserPanel 
-
-![userpanel](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/e0f81692-c049-4a2f-a78d-30d3906f4429)
-
-
-### Exception page
-
-![exceptionPage](https://github.com/SuhasKamate/Business_Management_Project/assets/126138738/4349a429-61ff-4ecd-a463-2900874e1ea5)
+src/main/resources/
+├── templates/          # Thymeleaf HTML templates
+├── static/css/         # CSS files
+└── application.properties
